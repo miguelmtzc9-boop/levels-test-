@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://d38tjj2c3j0q8"]
+
+[ext_resource type="PackedScene" uid="uid://b8n9yx5bkzfpj" path="res://scenes/player/player.tscn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1280, 64)
+
+[node name="Level1" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("res://scenes/player/player.tscn")]
+position = Vector2(100, 300)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 656)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+modulate = Color(0.4, 0.8, 0.2, 1)
+scale = Vector2(40, 4)
+text = "G"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
